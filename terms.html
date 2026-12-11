@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Умови використання — Cura</title>
+  <meta name="description" content="Умови використання мобільного застосунку Cura від команди «МояДоза».">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-soft: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --radius: 14px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand:hover {
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    .nav-links a.active {
+      color: var(--primary-dark);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .container {
+      max-width: 860px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 640px) {
+      .card {
+        padding: 24px 20px;
+      }
+      .container {
+        margin: 20px auto;
+      }
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin: 0 0 22px;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: #334155;
+      margin: 0 0 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.22rem;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    ul {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    .callout h2 {
+      margin-top: 0;
+      color: var(--warn-text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .feature-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .feature-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .feature-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+    footer {
+      max-width: 860px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    footer nav {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+		<img class="brand-logo" src="logo.svg" alt="Cura">
+		<span>Cura</span>
+      </a>
+      <nav class="nav-links" aria-label="Головна навігація">
+        <a href="index.html">Головна</a>
+        <a href="privacy.html">Політика конфіденційності</a>
+        <a href="terms.html" class="active">Умови використання</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <h1>Умови використання</h1>
+      <p class="meta">Редакція від 11 грудня 2026 року.</p>
+      <p class="lead">
+        Ці Умови визначають правила користування мобільним застосунком Cura. Користуючись застосунком, ви погоджуєтеся з цими Умовами та з <a href="privacy.html">Політикою конфіденційності</a>.
+      </p>
+
+      <section>
+        <h2>1. Загальні положення</h2>
+        <p>1.1. Cura є особистою медичною карткою, що допомагає записувати та впорядковувати дані про здоров'я: хвороби, симптоми, ліки та розклад їх прийому, візити до лікаря, аналізи, обстеження, призначення, щеплення, виміри та файли.</p>
+      </section>
+
+      <section class="callout">
+        <h2>2. Медичне застереження</h2>
+        <p>2.1. Застосунок не ставить діагнозів, не призначає лікування і не надає медичних консультацій.</p>
+        <p>2.2. Розклад прийому ліків, нагадування, індекс маси тіла та інші розрахунки мають довідковий характер.</p>
+        <p>2.3. Рішення щодо лікування ухвалюйте разом із лікарем. Не змінюйте і не припиняйте лікування на підставі даних застосунку.</p>
+        <p style="margin-bottom: 0;">2.4. У разі невідкладного стану зателефонуйте <strong>103</strong> або <strong>112</strong>.</p>
+      </section>
+
+      <section>
+        <h2>3. Обов'язки користувача</h2>
+        <p>3.1. Ви самостійно вводите дані та відповідаєте за їх точність.</p>
+        <p>3.2. Медкарти інших осіб ви ведете лише за наявності права на це.</p>
+        <p>3.3. Ви відповідаєте за безпеку свого пристрою, коду-пароля та акаунта Google.</p>
+        <p>3.4. Якщо ви самі показуєте свої дані іншим особам, відповідальність за це несете Ви.</p>
+      </section>
+
+      <section>
+        <h2>4. Акаунт</h2>
+        <p>4.1. Користуватися застосунком можна без акаунта. Вхід через Google потрібен лише для резервної копії та доступу до даних з іншого пристрою.</p>
+        <p>4.2. Вийти з акаунта або видалити його можна в розділі «Параметри», пункт «Акаунт».</p>
+      </section>
+
+      <section>
+        <h2>5. Заборонені дії</h2>
+        <p>5.1. Заборонено використовувати застосунок із порушенням законодавства України або прав інших осіб.</p>
+        <p>5.2. Заборонено змінювати, декомпілювати застосунок або намагатися отримати несанкціонований доступ до його роботи чи до даних інших користувачів.</p>
+      </section>
+
+      <section>
+        <h2>6. Обмеження відповідальності</h2>
+        <p>6.1. Розробник докладає зусиль для стабільної роботи застосунку, проте не гарантує його безперебійної та безпомилкової роботи.</p>
+        <p>6.2. Розробник не несе відповідальності за рішення щодо здоров'я, ухвалені на підставі даних застосунку.</p>
+        <p>6.3. Розробник не несе відповідальності за втрату даних, які зберігалися лише на пристрої користувача.</p>
+      </section>
+
+      <section>
+        <h2>7. Зміни Умов і прикінцеві положення</h2>
+        <p>7.1. Розробник може оновлювати ці Умови. Нова редакція діє з дати, зазначеної на початку документа. Про суттєві зміни буде повідомлено в застосунку.</p>
+        <p>7.2. До цих Умов і відносин між користувачем і Розробником застосовується право України.</p>
+        <p>7.3. Якщо ви не згодні з цими Умовами, не користуйтеся застосунком і видаліть його з пристрою.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div>Розробник: команда «МояДоза»</div>
+    <nav aria-label="Документи">
+      <a href="index.html">Головна</a>
+      <a href="privacy.html">Політика конфіденційності</a>
+      <a href="terms.html">Умови використання</a>
+    </nav>
+  </footer>
+</body>
+</html>
