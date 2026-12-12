@@ -1,361 +1,441 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Політика конфіденційності — Cura</title>
-  <meta name="description" content="Політика конфіденційності мобільного застосунку Cura від команди «МояДоза».">
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --primary: #0d9488;
-      --primary-dark: #0f766e;
-      --primary-soft: #f0fdfa;
-      --warn-bg: #fffbeb;
-      --warn-border: #fcd34d;
-      --warn-text: #92400e;
-      --radius: 14px;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    a {
-      color: var(--primary-dark);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .topbar-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .brand:hover {
-      text-decoration: none;
-    }
-	.brand-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      object-fit: contain;
-      display: block;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.94rem;
-      font-weight: 500;
-    }
-    .nav-links a {
-      color: var(--text-muted);
-      padding: 4px 0;
-      border-bottom: 2px solid transparent;
-    }
-    .nav-links a:hover {
-      color: var(--primary-dark);
-      text-decoration: none;
-    }
-    .nav-links a.active {
-      color: var(--primary-dark);
-      border-bottom-color: var(--primary);
-      font-weight: 600;
-    }
-    .container {
-      max-width: 860px;
-      margin: 32px auto;
-      padding: 0 20px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 40px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    @media (max-width: 640px) {
-      .card {
-        padding: 24px 20px;
-      }
-      .container {
-        margin: 20px auto;
-      }
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.85rem;
-      line-height: 1.25;
-      color: var(--text);
-    }
-    .meta {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-      margin: 0 0 22px;
-    }
-    .lead {
-      font-size: 1.05rem;
-      color: #334155;
-      margin: 0 0 28px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-    }
-    h2 {
-      margin: 28px 0 12px;
-      font-size: 1.22rem;
-      color: var(--text);
-    }
-    p {
-      margin: 0 0 12px;
-    }
-    ul {
-      margin: 8px 0 16px;
-      padding-left: 22px;
-    }
-    li {
-      margin-bottom: 6px;
-    }
-    .callout {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin: 20px 0;
-    }
-    .callout h2 {
-      margin-top: 0;
-      color: var(--warn-text);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin: 24px 0;
-    }
-    .feature-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-    .feature-box h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-      color: var(--primary-dark);
-    }
-    .feature-box p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-    .doc-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-    }
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .btn:hover {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      text-decoration: none;
-    }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
-      color: #ffffff;
-    }
-    footer {
-      max-width: 860px;
-      margin: 0 auto 40px;
-      padding: 0 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    footer nav {
-      margin-top: 8px;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Політика конфіденційності · Cura</title>
+    <meta name="description" content="Політика конфіденційності мобільного застосунку Cura від команди «МояДоза».">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <style>
+        :root {
+            --text: #203B35;
+            --text-secondary: #789087;
+            --panel: #F1F6F4;
+            --divider: #DDE5E2;
+            --card: #FFFFFF;
+            --accent: #008576;
+            --soft: #E3F1EC;
+            --tab: #5E6E69;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--panel);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 500;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: underline;
+            text-decoration-color: var(--divider);
+            text-underline-offset: 3px;
+        }
+
+            a:hover {
+                text-decoration-color: var(--text-secondary);
+            }
+
+        .page {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Top bar: white, stays on top while scrolling, the open page is underlined like a tab in the app */
+        header.top {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--card);
+            border-bottom: 1px solid var(--divider);
+        }
+
+            header.top .inner {
+                max-width: 760px;
+                margin: 0 auto;
+                padding: 0 20px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0 24px;
+            }
+
+            header.top .brand {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 16px 0;
+                font-size: 20px;
+                font-weight: 700;
+                color: var(--text);
+                text-decoration: none;
+            }
+
+                header.top .brand img {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 9px;
+                }
+
+            header.top nav {
+                display: flex;
+                gap: 26px;
+                align-self: stretch;
+                overflow-x: auto;
+            }
+
+                header.top nav a {
+                    display: flex;
+                    align-items: center;
+                    padding: 0 2px;
+                    white-space: nowrap;
+                    font-size: 15px;
+                    font-weight: 600;
+                    color: var(--tab);
+                    text-decoration: none;
+                    border-bottom: 3px solid transparent;
+                    border-top: 3px solid transparent;
+                }
+
+                    header.top nav a:hover {
+                        color: var(--text);
+                    }
+
+                    header.top nav a[aria-current="page"] {
+                        color: var(--accent);
+                        border-bottom-color: var(--accent);
+                    }
+
+                header.top nav .short {
+                    display: none;
+                }
+
+        .pager {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+            .pager a {
+                flex: 1;
+                background: var(--card);
+                border-radius: 14px;
+                padding: 14px 18px;
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text);
+            }
+
+                .pager a span {
+                    display: block;
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: var(--text-secondary);
+                    margin-bottom: 2px;
+                }
+
+                .pager a.next {
+                    text-align: right;
+                }
+
+                .pager a:hover {
+                    background: var(--soft);
+                }
+
+        h1 {
+            font-size: 30px;
+            line-height: 1.25;
+            font-weight: 700;
+            margin: 34px 0 6px;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0 0 18px;
+        }
+
+        .lead {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 22px;
+        }
+
+        section.card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px 24px 14px;
+            margin-bottom: 12px;
+        }
+
+            section.card h2 {
+                font-size: 18px;
+                line-height: 1.35;
+                font-weight: 700;
+                margin: 0 0 10px;
+            }
+
+            section.card p {
+                font-size: 15px;
+                line-height: 1.6;
+                margin: 0 0 10px;
+            }
+
+            section.card ul {
+                margin: -4px 0 10px;
+                padding-left: 22px;
+            }
+
+            section.card li {
+                font-size: 15px;
+                line-height: 1.6;
+                margin-bottom: 4px;
+            }
+
+                section.card li::marker {
+                    content: "•  ";
+                    font-weight: 700;
+                }
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px 20px;
+            margin-top: 28px;
+            padding: 14px 0 34px;
+            border-top: 1px solid var(--divider);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+            footer a {
+                color: var(--text-secondary);
+            }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 4px 0 12px;
+        }
+
+        .feature {
+            background: var(--panel);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+
+            .feature h3 {
+                font-size: 16px;
+                font-weight: 700;
+                margin: 0 0 6px;
+            }
+
+            .feature p {
+                font-size: 14.5px;
+                line-height: 1.55;
+                margin: 0;
+            }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 6px 0 12px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--divider);
+            background: var(--card);
+            color: var(--text);
+        }
+
+            .button.primary {
+                background: var(--text);
+                border-color: var(--text);
+                color: var(--card);
+            }
+
+            .button:hover {
+                text-decoration: none;
+                filter: brightness(0.97);
+            }
+
+        @media (max-width: 520px) {
+            header.top .brand {
+                padding: 12px 0 6px;
+            }
+
+            header.top nav {
+                width: 100%;
+                gap: 20px;
+            }
+
+                header.top nav a {
+                    padding: 10px 0 8px;
+                    font-size: 15px;
+                }
+
+                header.top nav .full {
+                    display: none;
+                }
+
+                header.top nav .short {
+                    display: inline;
+                }
+
+            .pager {
+                flex-direction: column;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 25px;
+                margin-top: 24px;
+            }
+
+            section.card {
+                padding: 18px 18px 10px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-		<img class="brand-logo" src="logo.svg" alt="Cura">
-        <span>Cura</span>
-      </a>
-      <nav class="nav-links" aria-label="Головна навігація">
-        <a href="index.html">Головна</a>
-        <a href="privacy.html" class="active">Політика конфіденційності</a>
-        <a href="terms.html">Умови використання</a>
-      </nav>
+    <header class="top">
+        <div class="inner">
+            <a class="brand" href="index.html"><img src="logo.svg" alt="">Cura</a>
+            <nav aria-label="Сторінки сайту">
+                <a href="index.html"><span class="full">Головна</span><span class="short">Головна</span></a>
+                <a href="privacy.html" aria-current="page"><span class="full">Політика конфіденційності</span><span class="short">Політика</span></a>
+                <a href="terms.html"><span class="full">Умови використання</span><span class="short">Умови</span></a>
+            </nav>
+        </div>
+    </header>
+    <div class="page">
+        <h1>Політика конфіденційності</h1>
+        <p class="meta">Редакція від 12 грудня 2026 р.</p>
+        <p class="lead">Ця Політика пояснює, які персональні дані обробляє мобільний застосунок Cura, з якою метою і на якій підставі, де вони зберігаються, кому можуть передаватися і які права ви маєте.</p>
+
+        <section class="card">
+            <h2>1. Хто обробляє дані</h2>
+            <p>1.1. Застосунок Cura розроблено командою «МояДоза» (далі «Розробник»).</p>
+            <p>1.2. Без входу в акаунт дані обробляються лише на вашому пристрої, і Розробник до них доступу не має. Розробник відповідає за те, як застосунок працює з даними, як описано в цій Політиці.</p>
+        </section>
+        <section class="card">
+            <h2>2. Які дані обробляються</h2>
+            <p>2.1. Дані, які ви вводите самостійно:</p>
+            <ul>
+                <li>медкарта: ім'я, прізвище (за бажанням), стать, дата народження, група крові та резус-фактор, зріст і вага;</li>
+                <li>алергії, хронічні захворювання та особливості здоров'я;</li>
+                <li>записи про хвороби, симптоми, ліки та розклад їх прийому, побічні реакції, візити до лікаря, аналізи, обстеження, призначення, щеплення, а також нотатки до них;</li>
+                <li>фото та файли, прикріплені до записів;</li>
+                <li>фото профілю, якщо ви його додали.</li>
+            </ul>
+            <p>2.2. Якщо ви входите через Google, застосунок отримує адресу електронної пошти та ім'я з вашого акаунта Google. Пароль від акаунта Google застосунок не отримує і не зберігає.</p>
+            <p>2.3. Застосунок не збирає геолокацію, контакти, ідентифікатори пристрою, рекламні ідентифікатори та дані про поведінку користувача, не використовує файли cookie, засоби аналітики і не надсилає рекламних повідомлень.</p>
+            <p>2.4. Додаючи медкарту іншої особи (наприклад, дитини чи батьків), ви підтверджуєте, що маєте право вести її дані. Медкарту дитини веде її батько, мати або інший законний представник. Особам, молодшим за 14 років, слід користуватися застосунком лише разом із батьками або іншими законними представниками.</p>
+        </section>
+        <section class="card">
+            <h2>3. Мета та підстави обробки</h2>
+            <p>3.1. Дані обробляються лише з такою метою:</p>
+            <ul>
+                <li>ведення медкарти, календаря та плану прийому ліків;</li>
+                <li>нагадування про прийом ліків, а також про заплановані візити до лікаря, щеплення, аналізи й обстеження;</li>
+                <li>розрахунок індексу маси тіла, віку та тривалості хвороби;</li>
+                <li>підказки під час введення назв, які ви вже вводили раніше;</li>
+                <li>автоматичне резервне копіювання медкарт і їх відновлення на новому пристрої, якщо ви увійшли через Google.</li>
+            </ul>
+            <p>3.2. Дані про здоров'я обробляються на підставі вашої згоди, яку ви надаєте, починаючи користуватися застосунком. Згоду можна відкликати, видаливши дані, як описано в розділі 8.</p>
+            <p>3.3. Дані акаунта Google обробляються лише для входу та резервного копіювання. Ці функції працюють тільки після того, як ви самі увійшли в акаунт.</p>
+            <p>3.4. Дані не використовуються з іншою метою, ніж зазначено в цьому розділі.</p>
+        </section>
+        <section class="card">
+            <h2>4. Зберігання даних</h2>
+            <p>4.1. Якщо ви користуєтеся застосунком без акаунта, усі дані зберігаються лише на вашому пристрої. У разі видалення застосунку або втрати пристрою дані буде втрачено.</p>
+            <p>4.2. Якщо ви увійшли через Google, застосунок раз на 24 години, коли ви його відкриваєте, автоматично зберігає копію медкарт на ваш Google Диск. Копію також можна зробити вручну в розділі «Параметри». Копії зберігаються в прихованій папці застосунку, яку бачить лише Cura, і займають місце у вашому сховищі Google. Доступ до них маєте лише ви.</p>
+            <p>4.3. Дані зберігаються, доки ви їх не видалите, і не довше, ніж це потрібно для мети, зазначеної в розділі 3. Порядок видалення описано в розділі 8.</p>
+            <p>4.4. На Google Диску зберігаються кілька останніх копій. Старіші застосунок видаляє сам.</p>
+        </section>
+        <section class="card">
+            <h2>5. Передача даних</h2>
+            <p>5.1. Розробник не продає ваші дані, не використовує їх для реклами і не передає третім особам.</p>
+            <p>5.2. Винятки становлять лише:</p>
+            <ul>
+                <li>Google, якщо ви увійшли в акаунт: для входу та зберігання резервної копії. Google обробляє ці дані відповідно до своєї Політики конфіденційності (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>);</li>
+                <li>випадки, передбачені законодавством України, за офіційним запитом уповноважених органів.</li>
+            </ul>
+            <p>5.3. Резервна копія може зберігатися на серверах Google за межами України. Таке зберігання відбувається лише після вашого входу в акаунт Google і на умовах Google.</p>
+        </section>
+        <section class="card">
+            <h2>6. Дозволи пристрою</h2>
+            <p>6.1. Камера використовується лише для того, щоб сфотографувати документ або фото профілю, коли ви самі натискаєте відповідну кнопку.</p>
+            <p>6.2. Із фото та файлів пристрою застосунок отримує лише ті, які ви вибрали. Їх копія зберігається всередині застосунку.</p>
+            <p>6.3. Застосунок не використовує мікрофон, геолокацію та контакти.</p>
+            <p>6.4. Сповіщення потрібні для нагадувань про прийом ліків, візити до лікаря, щеплення, аналізи й обстеження. Дозвіл на сповіщення застосунок просить один раз, коли ви вперше додаєте запис, для якого є нагадування. Якщо ви не дозволите, застосунок працюватиме, але нагадування не надходитимуть.</p>
+            <p>6.5. Нагадування створюються і зберігаються лише на вашому пристрої. Їх текст не передається Розробнику, Google чи іншим особам.</p>
+            <p>6.6. У тексті нагадування можуть бути назва ліків, лікар або назва щеплення, аналізу чи обстеження, а також ім'я з медкарти. Такий текст можуть побачити інші люди на заблокованому екрані. Якщо ви цього не хочете, приховайте вміст сповіщень на заблокованому екрані в налаштуваннях телефону.</p>
+            <p>6.7. На Android застосунок також використовує дозвіл на точні будильники, щоб нагадування надходили вчасно, і дозвіл на запуск після перезавантаження пристрою, щоб нагадування не губилися. Вимкнути сповіщення можна будь-коли в налаштуваннях телефону.</p>
+        </section>
+        <section class="card">
+            <h2>7. Захист даних</h2>
+            <p>7.1. Дані зберігаються у внутрішній пам'яті застосунку, недоступній іншим застосункам.</p>
+            <p>7.2. Для додаткового захисту рекомендуємо увімкнути блокування застосунку кодом-паролем (розділ «Параметри», пункт «Блокування застосунку»). У цьому разі база даних шифрується.</p>
+            <p>7.3. Без коду-пароля база даних на пристрої не шифрується, тому рекомендуємо захистити сам пристрій паролем або біометрією.</p>
+        </section>
+        <section class="card">
+            <h2>8. Видалення даних</h2>
+            <p>8.1. Окремий запис, файл або медкарту можна видалити в застосунку. Їх буде видалено одразу й остаточно.</p>
+            <p>8.2. Вийти з акаунта Google можна в розділі «Параметри». Видалити акаунт можна на сторінці «Акаунт» (у «Параметрах» натисніть на картку профілю): з пристрою буде остаточно видалено всі медкарти із записами та файлами, фото профілю і код-пароль. Після виходу або видалення акаунта резервні копії залишаються на вашому Google Диску, щоб їх можна було відновити. Видалити їх можна самостійно: на сайті Google Диска відкрийте «Налаштування», далі «Керування додатками», знайдіть Cura і виберіть «Параметри», потім «Видалити приховані дані додатка».</p>
+            <p>8.3. Щоб видалити всі дані з пристрою, видаліть застосунок.</p>
+        </section>
+        <section class="card">
+            <h2>9. Ваші права</h2>
+            <p>9.1. Відповідно до статті 8 Закону України «Про захист персональних даних» ви маєте право, зокрема:</p>
+            <ul>
+                <li>знати, які ваші дані обробляються, де вони зберігаються, з якою метою і кому передаються;</li>
+                <li>отримувати доступ до своїх даних;</li>
+                <li>змінювати, виправляти та видаляти свої дані;</li>
+                <li>відкликати згоду на обробку даних;</li>
+                <li>звертатися зі скаргами до Уповноваженого Верховної Ради України з прав людини або до суду.</li>
+            </ul>
+            <p>9.2. Переглянути, змінити або видалити свої дані ви можете безпосередньо в застосунку.</p>
+        </section>
+        <section class="card">
+            <h2>10. Зміни Політики</h2>
+            <p>10.1. Розробник може оновлювати цю Політику, зокрема в разі змін у роботі застосунку або в законодавстві. Нова редакція діє з дати, зазначеної на початку документа. Про суттєві зміни буде повідомлено в застосунку.</p>
+        </section>
+        <section class="card">
+            <h2>11. Контакти</h2>
+            <p>11.1. З питаннями щодо цієї Політики та своїх даних звертайтеся до Розробника на адресу <a href="mailto:moyadoza.cura@gmail.com">moyadoza.cura@gmail.com</a>. Ми відповімо протягом 30 днів.</p>
+        </section>
+        <nav class="pager" aria-label="Інші сторінки">
+            <a href="index.html"><span>Назад</span>Головна</a>
+            <a class="next" href="terms.html"><span>Далі</span>Умови використання</a>
+        </nav>
+
+        <footer>
+            <span>Розробник: команда «МояДоза»</span>
+            <a href="mailto:moyadoza.cura@gmail.com">moyadoza.cura@gmail.com</a>
+        </footer>
     </div>
-  </header>
-
-  <main class="container">
-    <article class="card">
-      <h1>Політика конфіденційності</h1>
-      <p class="meta">Редакція від 11 грудня 2026 року.</p>
-      <p class="lead">
-        Ця Політика пояснює, які персональні дані обробляє мобільний застосунок Cura, з якою метою і на якій підставі, де вони зберігаються, кому можуть передаватися і які права ви маєте.
-      </p>
-
-      <section>
-        <h2>1. Хто обробляє дані</h2>
-        <p>1.1. Застосунок Cura розроблено командою «МояДоза» (далі «Розробник»).</p>
-        <p>1.2. Без входу в акаунт дані обробляються лише на вашому пристрої, і Розробник до них доступу не має. Розробник відповідає за те, як застосунок працює з даними, як описано в цій Політиці.</p>
-      </section>
-
-      <section>
-        <h2>2. Які дані обробляються</h2>
-        <p>2.1. Дані, які ви вводите самостійно:</p>
-        <ul>
-          <li>медкарта: ім'я, прізвище (за бажанням), стать, дата народження, група крові та резус-фактор, зріст і вага;</li>
-          <li>алергії, хронічні захворювання та особливості здоров'я;</li>
-          <li>записи про хвороби, симптоми, ліки та розклад їх прийому, побічні реакції, візити до лікаря, аналізи, обстеження, призначення, щеплення, а також нотатки до них;</li>
-          <li>фото та файли, прикріплені до записів;</li>
-          <li>фото профілю, якщо ви його додали.</li>
-        </ul>
-        <p>2.2. Якщо ви входите через Google, застосунок отримує адресу електронної пошти та ім'я з вашого акаунта Google. Пароль від акаунта Google застосунок не отримує і не зберігає.</p>
-        <p>2.3. Застосунок не збирає геолокацію, контакти, ідентифікатори пристрою, рекламні ідентифікатори та дані про поведінку користувача, не використовує файли cookie, засоби аналітики і не надсилає рекламних повідомлень.</p>
-        <p>2.4. Додаючи медкарту іншої особи (наприклад, дитини чи батьків), ви підтверджуєте, що маєте право вести її дані. Медкарту дитини веде її батько, мати або інший законний представник.</p>
-      </section>
-
-      <section>
-        <h2>3. Мета та підстави обробки</h2>
-        <p>3.1. Дані обробляються лише з такою метою:</p>
-        <ul>
-          <li>ведення медкарти, календаря та плану прийому ліків;</li>
-          <li>розрахунок індексу маси тіла, віку та тривалості хвороби;</li>
-          <li>підказки під час введення назв, які ви вже вводили раніше;</li>
-          <li>резервне копіювання медкарт і їх відновлення на новому пристрої, якщо ви увійшли через Google.</li>
-        </ul>
-        <p>3.2. Дані про здоров'я обробляються на підставі вашої згоди, яку ви надаєте, починаючи користуватися застосунком. Згоду можна відкликати, видаливши дані, як описано в розділі 8.</p>
-        <p>3.3. Дані акаунта Google обробляються лише для входу та резервного копіювання, які ви вмикаєте самі.</p>
-        <p>3.4. Дані не використовуються з іншою метою, ніж зазначено в цьому розділі.</p>
-      </section>
-
-      <section>
-        <h2>4. Зберігання даних</h2>
-        <p>4.1. Якщо ви користуєтеся застосунком без акаунта, усі дані зберігаються лише на вашому пристрої. У разі видалення застосунку або втрати пристрою дані буде втрачено.</p>
-        <p>4.2. Якщо ви увійшли через Google, резервна копія медкарт зберігається в Google і прив'язана до вашого акаунта Google. Доступ до неї маєте лише ви.</p>
-        <p>4.3. Дані зберігаються, доки ви їх не видалите, і не довше, ніж це потрібно для мети, зазначеної в розділі 3. Порядок видалення описано в розділі 8.</p>
-      </section>
-
-      <section>
-        <h2>5. Передача даних</h2>
-        <p>5.1. Розробник не продає ваші дані, не використовує їх для реклами і не передає третім особам.</p>
-        <p>5.2. Винятки становлять лише:</p>
-        <ul>
-          <li>Google, якщо ви увійшли в акаунт: для входу та зберігання резервної копії. Google обробляє ці дані відповідно до своєї Політики конфіденційності (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>);</li>
-          <li>випадки, передбачені законодавством України, за офіційним запитом уповноважених органів.</li>
-        </ul>
-        <p>5.3. Резервна копія може зберігатися на серверах Google за межами України. Таке зберігання відбувається лише після вашого входу в акаунт Google і на умовах Google.</p>
-      </section>
-
-      <section>
-        <h2>6. Дозволи пристрою</h2>
-        <p>6.1. Камера використовується лише для того, щоб сфотографувати документ або фото профілю, коли ви самі натискаєте відповідну кнопку.</p>
-        <p>6.2. Із фото та файлів пристрою застосунок отримує лише ті, які ви вибрали. Їх копія зберігається всередині застосунку.</p>
-        <p>6.3. Застосунок не використовує мікрофон, геолокацію та контакти.</p>
-      </section>
-
-      <section>
-        <h2>7. Захист даних</h2>
-        <p>7.1. Дані зберігаються у внутрішній пам'яті застосунку, недоступній іншим застосункам.</p>
-        <p>7.2. Для додаткового захисту рекомендуємо увімкнути блокування застосунку кодом-паролем (розділ «Параметри», пункт «Блокування застосунку»). У цьому разі база даних шифрується.</p>
-        <p>7.3. Без коду-пароля база даних на пристрої не шифрується, тому рекомендуємо захистити сам пристрій паролем або біометрією.</p>
-      </section>
-
-      <section>
-        <h2>8. Видалення даних</h2>
-        <p>8.1. Окремий запис, файл або медкарту можна видалити в застосунку. Їх буде видалено одразу й остаточно.</p>
-        <p>8.2. Видалити акаунт можна в розділі «Параметри», пункт «Акаунт». Резервну копію в Google буде видалено протягом 30 днів.</p>
-        <p>8.3. Щоб видалити всі дані з пристрою, видаліть застосунок.</p>
-      </section>
-
-      <section>
-        <h2>9. Ваші права</h2>
-        <p>9.1. Відповідно до статті 8 Закону України «Про захист персональних даних» ви маєте право, зокрема:</p>
-        <ul>
-          <li>знати, які ваші дані обробляються, де вони зберігаються, з якою метою і кому передаються;</li>
-          <li>отримувати доступ до своїх даних;</li>
-          <li>змінювати, виправляти та видаляти свої дані;</li>
-          <li>відкликати згоду на обробку даних;</li>
-          <li>звертатися зі скаргами до Уповноваженого Верховної Ради України з прав людини або до суду.</li>
-        </ul>
-        <p>9.2. Переглянути, змінити або видалити свої дані ви можете безпосередньо в застосунку.</p>
-      </section>
-
-      <section>
-        <h2>10. Зміни Політики</h2>
-        <p>10.1. Розробник може оновлювати цю Політику, зокрема в разі змін у роботі застосунку або в законодавстві. Нова редакція діє з дати, зазначеної на початку документа. Про суттєві зміни буде повідомлено в застосунку.</p>
-      </section>
-    </article>
-  </main>
-
-  <footer>
-    <div>Розробник: команда «МояДоза»</div>
-    <nav aria-label="Документи">
-      <a href="index.html">Головна</a>
-      <a href="privacy.html">Політика конфіденційності</a>
-      <a href="terms.html">Умови використання</a>
-    </nav>
-  </footer>
 </body>
 </html>
